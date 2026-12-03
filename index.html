@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>catatatan keuangan</title>
+    </head>
+    <body>
+        <h1>catatan keuangan</h1>
+        <h1>ringkasan</h1>
+        <p>saldo: <span id="saldo">Rp0</span></p>
+        <p>pemasukan: <span id="pemasukan">Rp0</span></p>
+        <p>pengeluuaran: <span id="pengeluuaran">Rp0</span></p>
+        <h2>tambah catatan + </h2>
+        <form>
+            <label for="keterangan">kterangan:</label>
+            <br>
+            <input
+            type="text"
+            id="keterangan"
+            placeholder="masukan keterangan"
+            >
+            <br><br>
+            <label for="jumlah">jumlah</label>
+            <br>
+            <input
+            type="number"
+            id="jumlah"
+            placeholder="masukan jumlah"
+            >
+            <br><br>
+
+            <label for="jenis">jenis:</label>
+            <br>
+            <select id="jenis">
+                <option value="pemasukan">pemasukan</option>
+                <option value="pengeluaran">pengeluaran</option>
+
+            </select>
+            <br><br>
+            <button type="sumbit">tambah</button>
+        </form>
+        <h2>daftar catatan</h2>
+        <ul id="daftar catatan">
+            <li>belum ada catatan</li>
+        
+        </ul>
+    </body>
+</html>
