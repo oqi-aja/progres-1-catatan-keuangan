@@ -9,14 +9,17 @@ body {
 h1 {
     text-align: center;
     color: #000000;
+    
 
 }
 h2 {
-    color: #333;
-    border-bottom: 2px solid #323232;
+    color: #0f0f0f;
+    border-bottom: 2px solid #000000;
     padding-bottom: 5px;
 }
  p {
+    color: #000000;
+    font-size: 16px;
     background-color: rgb(255, 255, 255);
     padding: 12px;
     border-radius: 6px;
@@ -24,7 +27,7 @@ h2 {
 
  }
 span {
-    color:#5d5d5d
+    color:#000000
 }
 
 form {
@@ -36,6 +39,7 @@ form {
 
 label {
   font-weight: bold;
+  color: #000000;
 }
 
 input,
@@ -70,6 +74,7 @@ ul {
 }
 
 li {
+  color: #000000;
   padding: 10px 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #000000;
 }
