@@ -1,10 +1,3 @@
-<link rel="stylesheet" href="style.css"> 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="with=device-width, initial-scale=1.0">
-    <title>catatan keuangan</title>
-    <link rel="stylesheet" href="style.css">
-</head>
 body {
     font-family: Arial, sans-serif;
     background-color: #f2f2f2;
@@ -13,12 +6,67 @@ body {
     padding: 30px;
 }
 
-h2 {
+h1 {
     text-align: center;
     color: #333;
+
 }
 h2 {
+    color: #333;
     border-bottom: 2px solid #323232;
+    padding-bottom: 5px;
+}
+ p {
+    background-color: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 8px 0;
+
+ }
+
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 400px;
 }
 
+label {
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+ul {
+  background-color: white;
+  padding: 20px 35px;
+  border-radius: 8px;
+  max-width: 400px;
+}
+
+li {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
 }
