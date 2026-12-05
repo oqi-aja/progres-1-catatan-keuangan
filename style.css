@@ -78,3 +78,13 @@ li {
   padding: 10px 0;
   border-bottom: 1px solid #000000;
 }
+li button {
+  margin-left: 10px;
+  background-color: #1d4ed8;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+li button:hover {
+  background-color: #2564ebda;
+}
