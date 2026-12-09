@@ -1,112 +1,133 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-const transactions = ref([])
-const description = ref('')
-const amount = ref('')
-const type = ref('income')
+const catatan = ref([])
+const keterangan = ref('')
+const jumlah = ref('')
+const jenis = ref('pemasukan')
 
-const income = computed(() =>
-  transactions.value
-    .filter((item) => item.type === 'income')
-    .reduce((total, item) => total + item.amount, 0)
+const pemasukan = computed(() =>
+  catatan.value
+    .filter((item) => item.jenis === 'pemasukan')
+    .reduce((total, item) => total + item.jumlah, 0)
 )
 
-const expense = computed(() =>
-  transactions.value
-    .filter((item) => item.type === 'expense')
-    .reduce((total, item) => total + item.amount, 0)
+const pengeluaran = computed(() =>
+  catatan.value
+    .filter((item) => item.jenis === 'pengeluaran')
+    .reduce((total, item) => total + item.jumlah, 0)
 )
 
-const balance = computed(() => income.value - expense.value)
+const saldo = computed(() => pemasukan.value - pengeluaran.value)
 
-function formatCurrency(value) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    maximumFractionDigits: 0,
-  }).format(value)
+function formatRupiah(value) {
+  return `Rp${value}`
 }
 
-function addTransaction() {
-  const value = Number(amount.value)
+function tambahCatatan() {
+  const nilaiJumlah = Number(jumlah.value)
 
-  if (!description.value.trim() || !Number.isFinite(value) || value <= 0) {
+  if (
+    keterangan.value.trim() === '' ||
+    !Number.isFinite(nilaiJumlah) ||
+    nilaiJumlah <= 0
+  ) {
+    alert('Isi keterangan dan jumlah dengan benar.')
     return
   }
 
-  transactions.value.unshift({
+  catatan.value.push({
     id: crypto.randomUUID(),
-    description: description.value.trim(),
-    amount: value,
-    type: type.value,
+    keterangan: keterangan.value.trim(),
+    jumlah: nilaiJumlah,
+    jenis: jenis.value,
   })
 
-  description.value = ''
-  amount.value = ''
-  type.value = 'income'
+  keterangan.value = ''
+  jumlah.value = ''
+  jenis.value = 'pemasukan'
 }
 
-function removeTransaction(id) {
-  transactions.value = transactions.value.filter((item) => item.id !== id)
+function hapusCatatan(id) {
+  catatan.value = catatan.value.filter((item) => item.id !== id)
 }
 </script>
 
 <template>
-  <main>
-    <h1>Catatan Keuangan</h1>
+  <h1>catatan keuangan</h1>
 
-    <section>
-      <p>Saldo: {{ formatCurrency(balance) }}</p>
-      <p>Pemasukan: {{ formatCurrency(income) }}</p>
-      <p>Pengeluaran: {{ formatCurrency(expense) }}</p>
-    </section>
+  <h1>ringkasan</h1>
 
-    <form @submit.prevent="addTransaction">
-      <label for="description">Keterangan</label>
-      <input
-        id="description"
-        v-model="description"
-        type="text"
-        placeholder="Contoh: Gaji bulanan"
-        required
-      />
+  <p>
+    saldo:
+    <span id="saldo">{{ formatRupiah(saldo) }}</span>
+  </p>
 
-      <label for="amount">Jumlah</label>
-      <input
-        id="amount"
-        v-model="amount"
-        type="number"
-        min="1"
-        placeholder="0"
-        required
-      />
+  <p>
+    pemasukan:
+    <span id="pemasukan">{{ formatRupiah(pemasukan) }}</span>
+  </p>
 
-      <label for="type">Jenis transaksi</label>
-      <select id="type" v-model="type">
-        <option value="income">Pemasukan</option>
-        <option value="expense">Pengeluaran</option>
-      </select>
+  <p>
+    pengeluaran:
+    <span id="pengeluaran">{{ formatRupiah(pengeluaran) }}</span>
+  </p>
 
-      <button type="submit">Tambah catatan</button>
-    </form>
+  <h2>tambah catatan +</h2>
 
-    <h2>Daftar catatan</h2>
+  <form @submit.prevent="tambahCatatan">
+    <label for="keterangan">keterangan:</label>
+    <br />
 
-    <p v-if="transactions.length === 0">
-      Belum ada catatan.
-    </p>
+    <input
+      id="keterangan"
+      v-model="keterangan"
+      type="text"
+      placeholder="masukan keterangan"
+    />
 
-    <ul v-else>
-      <li v-for="item in transactions" :key="item.id">
-        {{ item.description }} -
-        {{ item.type === 'income' ? 'Pemasukan' : 'Pengeluaran' }} -
-        {{ formatCurrency(item.amount) }}
+    <br /><br />
 
-        <button type="button" @click="removeTransaction(item.id)">
-          Hapus
-        </button>
-      </li>
-    </ul>
-  </main>
+    <label for="jumlah">jumlah</label>
+    <br />
+
+    <input
+      id="jumlah"
+      v-model="jumlah"
+      type="number"
+      placeholder="masukan jumlah"
+    />
+
+    <br /><br />
+
+    <label for="jenis">jenis:</label>
+    <br />
+
+    <select id="jenis" v-model="jenis">
+      <option value="pemasukan">pemasukan</option>
+      <option value="pengeluaran">pengeluaran</option>
+    </select>
+
+    <br /><br />
+
+    <button type="submit">tambah</button>
+  </form>
+
+  <h2>daftar catatan</h2>
+
+  <ul id="daftar-catatan">
+    <li v-if="catatan.length === 0">
+      Belum ada catatan
+    </li>
+
+    <li v-for="item in catatan" :key="item.id">
+      {{ item.keterangan }} -
+      {{ item.jenis }}:
+      {{ formatRupiah(item.jumlah) }}
+
+      <button type="button" @click="hapusCatatan(item.id)">
+        Hapus
+      </button>
+    </li>
+  </ul>
 </template>
