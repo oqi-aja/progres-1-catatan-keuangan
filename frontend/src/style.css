@@ -1,37 +1,52 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #000000;
+  background-color: #828ff1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #828ff1;
-    color: #e4dada;
-    margin: 0;
-    padding: 30px;
+  margin: 0;
+  padding: 30px;
+  background-color: #828ff1;
+}
+
+#app {
+  max-width: 700px;
+  margin: 0 auto;
 }
 
 h1 {
-    text-align: center;
-    color: #000000;
-    
-
+  text-align: center;
+  color: #000000;
 }
+
 h2 {
-    color: #0f0f0f;
-    border-bottom: 2px solid #000000;
-    padding-bottom: 5px;
+  color: #0f0f0f;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 5px;
 }
- p {
-    color: #000000;
-    font-size: 16px;
-    background-color: rgb(255, 255, 255);
-    padding: 12px;
-    border-radius: 6px;
-    margin: 8px 0;
 
- }
+p {
+  color: #000000;
+  font-size: 16px;
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 8px 0;
+}
+
 span {
-    color:#000000
+  color: #000000;
 }
 
 form {
-  background-color: rgb(255, 255, 255);
+  background-color: #ffffff;
   padding: 50px;
   border-radius: 9px;
   max-width: 600px;
@@ -54,7 +69,7 @@ select {
 
 button {
   background-color: #2563eb;
-  color: white;
+  color: #ffffff;
   border: none;
   padding: 10px 20px;
   border-radius: 5px;
@@ -67,7 +82,7 @@ button:hover {
 }
 
 ul {
-  background-color: white;
+  background-color: #ffffff;
   padding: 20px 35px;
   border-radius: 8px;
   max-width: 600px;
@@ -78,6 +93,7 @@ li {
   padding: 10px 0;
   border-bottom: 1px solid #000000;
 }
+
 li button {
   margin-left: 10px;
   background-color: #1d4ed8;
@@ -86,5 +102,19 @@ li button {
 }
 
 li button:hover {
-  background-color: #2564ebda;
+  background-color: #2564eb;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  form {
+    padding: 25px;
+  }
+
+  #app {
+    width: 100%;
+  }
 }
